@@ -18,9 +18,9 @@ export function Checkbox({ label, description, className = "", ...props }: Check
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none flex h-full w-full items-center justify-center rounded-[var(--radius-slip)] border border-border-strong bg-card text-accent-ink shadow-[var(--shadow-inset)] transition-colors duration-150 peer-checked:border-accent peer-checked:bg-accent peer-hover:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:opacity-50 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
+        className="check-face pointer-events-none flex h-full w-full items-center justify-center rounded-[var(--radius-slip)] border border-border-strong bg-card text-accent-ink shadow-[var(--shadow-inset)] transition-colors duration-150 peer-checked:border-accent peer-checked:bg-accent peer-hover:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:opacity-50 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
       >
-        <Check className="h-3 w-3 transition-opacity duration-100" strokeWidth={3} />
+        <Check className="size-3.5 transition-opacity duration-100" strokeWidth={3} />
       </span>
     </span>
   );

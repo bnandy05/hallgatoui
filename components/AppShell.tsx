@@ -102,6 +102,8 @@ function NewDeadlineButton() {
         onClick={() => setOpen(true)}
         aria-label={t.shell.newDeadline}
         data-tour="new-deadline"
+        aria-expanded={open}
+        aria-haspopup="dialog"
         className={buttonClasses({ size: "sm", className: "max-md:!h-9 !px-2.5 sm:!px-3 pointer-coarse:min-h-11 pointer-coarse:max-sm:min-w-11" })}
       >
         <Plus className="h-4 w-4" />

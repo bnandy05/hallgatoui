@@ -50,7 +50,7 @@ export function Popover({ open, onOpenChange, trigger, label, children }: Popove
           role="dialog"
           aria-label={label}
           tabIndex={-1}
-          className="sheet-paper fixed inset-x-2 top-[calc(3.5rem+4px)] z-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain outline-none md:absolute md:inset-x-auto md:right-0 md:top-[calc(100%+8px)] md:w-[24rem]"
+          className="menu-sheet sheet-paper fixed inset-x-2 top-[calc(3.5rem+4px)] z-20 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain outline-none md:absolute md:inset-x-auto md:right-0 md:top-[calc(100%+8px)] md:w-[24rem]"
         >
           {children}
         </div>

@@ -23,9 +23,12 @@ export function ThemeToggle() {
       onClick={() => setTheme(next === systemTheme() ? "system" : next)}
       aria-label={label}
       title={label}
-      className="inline-flex h-9 w-9 shrink-0 items-center md:h-8 md:w-8 justify-center rounded-[var(--radius)] text-muted transition-colors duration-150 hover:bg-card/60 hover:text-heading disabled:opacity-50"
+      className="theme-switch inline-flex h-9 w-9 shrink-0 items-center md:h-8 md:w-8 justify-center rounded-[var(--radius)] text-muted transition-colors duration-150 hover:bg-card/60 hover:text-heading disabled:opacity-50"
     >
-      {active === "dark" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+      <span className="relative size-[18px]" aria-hidden="true">
+        <Sun aria-hidden={active !== "dark"} className="absolute inset-0 size-full" />
+        <Moon aria-hidden={active === "dark"} className="absolute inset-0 size-full" />
+      </span>
     </button>
   );
 }

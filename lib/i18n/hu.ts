@@ -70,6 +70,7 @@ export const hu = {
     assessments: "Közelgő számonkérések",
   },
   palette: {
+    clear: "Keresés törlése",
     search: "Keresés",
     placeholder: "Keress tárgyra, linkre, határidőre vagy anyagra",
     noResults: "Nincs találat.",

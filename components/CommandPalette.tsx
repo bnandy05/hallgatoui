@@ -9,6 +9,7 @@ import {
   FileText,
   LayoutGrid,
   Search,
+  X,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -117,6 +118,14 @@ function PaletteContent({
 
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const [clearing, setClearing] = useState("");
+  // Also release the outgoing text if motion is disabled halfway through.
+  useEffect(() => {
+    if (!clearing) return;
+    const fallback = window.setTimeout(() => setClearing(""), 200);
+    return () => window.clearTimeout(fallback);
+  }, [clearing]);
+  const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
   const allItems = useMemo(
@@ -187,20 +196,48 @@ function PaletteContent({
           className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-dim"
         />
         <Input
-        className="pl-9"
-        autoFocus
-        role="combobox"
-        aria-expanded="true"
-        aria-controls="palette-results"
-        aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setActive(0);
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder={t.palette.placeholder}
+          ref={inputRef}
+          className="min-h-11 pl-9 pr-11"
+          autoFocus
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="palette-results"
+          aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
+          value={query}
+          onChange={(e) => {
+            setClearing("");
+            setQuery(e.target.value);
+            setActive(0);
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={clearing ? "" : t.palette.placeholder}
+          aria-label={t.palette.search}
         />
+        {clearing && (
+          <span
+            aria-hidden="true"
+            className="search-dissolve pointer-events-none absolute inset-y-0 left-9 right-11 flex min-w-0 items-center text-body"
+            onAnimationEnd={() => setClearing("")}
+          >
+            <span className="truncate">{clearing}</span>
+          </span>
+        )}
+        {query && (
+          <button
+            type="button"
+            aria-label={t.palette.clear}
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-[var(--radius)] text-muted hover:text-heading"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => {
+              setQuery("");
+              setActive(0);
+              inputRef.current?.focus();
+              if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setClearing(query);
+            }}
+          >
+            <X className="count-pop size-4" />
+          </button>
+        )}
       </div>
 
       {results.length === 0 ? (

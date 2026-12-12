@@ -1,0 +1,147 @@
+/* State stays readable when animations are disabled or interrupted. */
+.theme-switch svg[aria-hidden="true"] {
+  opacity: 0;
+}
+.paper-burst,
+.search-dissolve {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Change the stroke offset, so boxes already checked on load stay still. */
+  .check-face svg {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 120ms var(--ease-out);
+  }
+  input:checked + .check-face svg {
+    stroke-dashoffset: 0;
+    transition-duration: 230ms;
+  }
+  input:active + .check-face {
+    scale: .88;
+  }
+  .check-face {
+    transition: scale 160ms var(--ease-out-expo), background-color 150ms, border-color 150ms;
+  }
+
+  .toast-slip {
+    transform-origin: center bottom;
+    animation: toast-arrive 260ms var(--ease-out-expo);
+  }
+  .toast-slip[data-closing="true"] {
+    animation: toast-dismiss 160ms ease-in both;
+    pointer-events: none;
+  }
+  .success-check {
+    stroke-dasharray: 24;
+    animation: draw-check 250ms 90ms var(--ease-out) backwards;
+  }
+
+  /* Six small pieces of coloured paper, only when the week is clear. */
+  .paper-burst {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .paper-burst i {
+    position: absolute;
+    left: 40%;
+    top: 10%;
+    width: 5px;
+    height: 8px;
+    background: var(--canary);
+    opacity: 0;
+    animation: paper-toss 620ms 120ms var(--ease-out) both;
+  }
+  .paper-burst i:nth-child(1) { --x: -26px; --y: -25px; }
+  .paper-burst i:nth-child(2) { --x: -14px; --y: -48px; background: var(--accent-2); }
+  .paper-burst i:nth-child(3) { --x: 2px; --y: -38px; background: var(--success); }
+  .paper-burst i:nth-child(4) { --x: 18px; --y: -53px; }
+  .paper-burst i:nth-child(5) { --x: 34px; --y: -36px; background: var(--accent-2); }
+  .paper-burst i:nth-child(6) { --x: 42px; --y: -19px; background: var(--success); }
+
+  .menu-sheet {
+    transform-origin: calc(100% - 1rem) top;
+    animation: menu-unfold 210ms var(--ease-out-expo);
+  }
+  .theme-switch svg {
+    transition: opacity 150ms, transform 320ms var(--ease-out-expo);
+  }
+  .theme-switch svg[aria-hidden="true"] {
+    transform: rotate(-80deg) scale(.4);
+  }
+  [data-tour="new-deadline"] svg {
+    transition: transform 230ms var(--ease-out-expo);
+  }
+  [data-tour="new-deadline"][aria-expanded="true"] svg {
+    transform: rotate(45deg);
+  }
+
+  .search-dissolve {
+    display: flex;
+    animation: dissolve-text 150ms ease-out both;
+  }
+  .state-swap {
+    animation: state-arrive 200ms var(--ease-out-expo);
+  }
+  .count-pop {
+    animation: count-arrive 240ms var(--ease-out);
+  }
+  .form-error {
+    animation: error-nudge 300ms ease-in-out;
+  }
+  .board-skeleton > div {
+    animation: paper-pulse 1200ms ease-in-out infinite alternate;
+  }
+  .week-board:not([data-board-motion]) {
+    animation: state-arrive 240ms var(--ease-out-expo);
+  }
+  .next-week-link svg {
+    transition: translate 180ms var(--ease-out-expo);
+  }
+  .next-week-link:is(:hover, :focus-visible) svg {
+    translate: 4px 0;
+  }
+}
+
+@keyframes toast-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+}
+@keyframes toast-dismiss {
+  to { opacity: 0; transform: translateY(8px) scale(.98); }
+}
+@keyframes draw-check {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes paper-toss {
+  0% { opacity: 0; transform: scale(.3); }
+  15% { opacity: 1; }
+  58% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(170deg); }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 22px)) rotate(300deg); }
+}
+@keyframes menu-unfold {
+  from { opacity: 0; transform: translateY(-5px) scale(.92, .82); border-radius: 22px; }
+}
+@keyframes state-arrive {
+  from { opacity: .25; transform: translateY(5px); }
+}
+@keyframes count-arrive {
+  from { opacity: .5; scale: .78; }
+  65% { scale: 1.08; }
+  to { scale: 1; }
+}
+@keyframes error-nudge {
+  25% { translate: -4px 0; }
+  50% { translate: 3px 0; }
+  75% { translate: -2px 0; }
+}
+@keyframes paper-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@keyframes dissolve-text {
+  to { opacity: 0; filter: blur(2px); translate: 0 -2px; }
+}
