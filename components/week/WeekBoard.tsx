@@ -95,21 +95,32 @@ export function WeekBoard({
         key={day.date.toISOString()}
         aria-label={`${format(day.date, t.formats.weekdayMonthDay, { locale: dl })}${today ? t.week.todaySuffix : ""}`}
         aria-current={today ? "date" : undefined}
-        className={`relative min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] gap-3 rounded-[var(--radius-slip)] px-3 pb-4 pt-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 xl:flex xl:flex-col xl:gap-3 xl:px-2.5 ${
+        className={`relative min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] gap-3 rounded-[var(--radius-lg)] px-3 py-3 xl:pb-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 xl:flex xl:flex-col xl:gap-3 xl:px-2.5 ${
           dense ? "xl:min-h-[8rem]" : "xl:min-h-[15rem]"
         } ${hideNarrow ? "hidden" : "grid"} ${
-          today ? "bg-canary-soft" : holiday ? "bg-sky" : past ? "bg-strip-past" : "bg-strip"
+          today ? "bg-canary-soft" : holiday ? "bg-sky" : past ? "bg-strip-past/40 xl:bg-transparent" : "bg-strip/55 xl:bg-transparent"
         }`}
       >
         {today && (
           <span aria-hidden="true" className="pin -top-[5px] left-[22px] xl:left-1/2 xl:-ml-[5.5px]" />
         )}
-        <header className="flex min-w-0 flex-col xl:px-0.5">
-          <span className={`font-display text-title capitalize [overflow-wrap:anywhere] ${past ? "text-muted" : "text-heading"}`}>
+        <header className="flex min-w-0 flex-col xl:border-b xl:border-heading/15 xl:px-0.5 xl:pb-3">
+          <div className="flex min-h-9 flex-wrap items-center gap-x-1.5">
+            <span className={`font-display text-headline tabular-nums ${today ? "grid size-9 place-items-center rounded-full bg-accent text-accent-ink" : past ? "text-muted" : "text-heading"}`}>
+              {format(day.date, "dd")}
+            </span>
+            {today ? (
+              <span className="text-fine font-semibold tabular-nums text-heading">
+                {t.week.todayAt(format(now, "HH:mm"))}
+              </span>
+            ) : (
+              <span className="text-small font-medium text-muted">
+                {format(day.date, "MMM", { locale: dl })}
+              </span>
+            )}
+          </div>
+          <span className={`mt-1 font-display text-title capitalize [overflow-wrap:anywhere] ${past ? "text-muted" : "text-heading"}`}>
             {format(day.date, "EEEE", { locale: dl })}
-          </span>
-          <span className={`text-fine tabular-nums ${today ? "font-semibold text-heading" : "text-muted"}`}>
-            {today ? t.week.todayAt(format(now, "HH:mm")) : format(day.date, t.formats.monthDay, { locale: dl })}
           </span>
           {holiday && (
             <span className="mt-0.5 text-fine font-semibold leading-snug text-accent-2 [overflow-wrap:anywhere]">
@@ -136,7 +147,7 @@ export function WeekBoard({
       role="group"
       aria-label={label}
       data-board-motion={shown.motion}
-      className={`flex flex-col gap-1 xl:grid xl:gap-2 ${
+      className={`week-board flex flex-col gap-2 xl:grid xl:gap-0 xl:rounded-[var(--radius-lg)] xl:bg-strip/65 ${
         showGutter
           ? "xl:grid-cols-[minmax(0,1.05fr)_repeat(7,minmax(0,1fr))]"
           : "xl:grid-cols-[repeat(7,minmax(0,1fr))]"
@@ -145,11 +156,11 @@ export function WeekBoard({
       {showGutter && (
         <section
           aria-label={t.week.overdueAria(overdue.length)}
-          className="relative grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] gap-3 rounded-[var(--radius-slip)] bg-salmon px-3 pb-4 pt-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 xl:flex xl:flex-col xl:gap-3 xl:px-2.5"
+          className="relative grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] gap-3 rounded-[var(--radius-lg)] bg-salmon px-3 pb-4 pt-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 xl:flex xl:flex-col xl:gap-3 xl:px-2.5"
         >
-          <header className="flex flex-col xl:px-0.5">
+          <header className="flex flex-col-reverse justify-end gap-1 xl:border-b xl:border-danger/20 xl:px-0.5 xl:pb-3">
             <span className="font-display text-title text-danger">{t.week.overdue}</span>
-            <span className="text-fine font-semibold tabular-nums text-danger">{overdue.length}</span>
+            <span className="flex min-h-9 items-center font-display text-headline tabular-nums text-danger">{overdue.length}</span>
           </header>
           <div className="grid min-w-0 items-start gap-3 pt-1 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] xl:flex xl:flex-col xl:items-stretch">
             {overdue.map((d) => (

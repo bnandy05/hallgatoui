@@ -75,10 +75,10 @@ typography:
     fontSize: "12px"
     fontWeight: 400
 rounded:
-  slip: "2px"
+  slip: "5px"
   badge: "3px"
-  control: "4px"
-  lg: "6px"
+  control: "8px"
+  lg: "12px"
   pill: "9999px"
 spacing:
   slip-gap: "12px"
@@ -172,7 +172,7 @@ The world is flat in colour and comes in two lightings of the same board: daylig
 - Pins encode state; done slips unpin and hang loose.
 - Coloured copy paper as a state wash, not as decoration.
 - Condensed heavy Archivo for headings, normal-width Archivo for UI, tabular figures for times and counts.
-- Cut-paper corners (2 to 4px), soft paper shadows, flat colour.
+- Cut-paper corners (5 to 8px), soft paper shadows, flat colour.
 - Motion is physical and short: pinning, unpinning, dropping into place.
 
 ## Colors
@@ -282,13 +282,13 @@ Depth is paper on felt: every surface is flat in colour and lifted only by a sof
 
 ## Shapes
 
-Cut-paper corners. Slips, sheets, day strips and dialogs use 2px; controls, inputs and code blocks 4px; badges 3px. Pills and the pin head are fully round. The 11px pin sits half off the slip's top edge, near its top-left corner; today's strip carries a pin at its top centre. Borders are 1px hairlines in Paper Edge; empty states are a 2px dashed outline where a sheet would go.
+Cut-paper corners. Slips, sheets and dialogs use 5px corners. Controls and inputs use 8px, the calendar uses 12px, and badges use 3px. Pills and the pin head are fully round. The 11px pin sits half off the slip's top edge, near its top-left corner; today's strip carries a pin at its top centre. Borders are 1px hairlines in Paper Edge; empty states are a 2px dashed outline where a sheet would go.
 
 ## Components
 
 ### Buttons
 Toner-black, firm, small-radius.
-- **Shape:** gently cut corners (4px), 40px tall (32px small), 16px / 12px horizontal padding, 14px / 13px text.
+- **Shape:** gently cut corners (8px), 40px tall (32px small), 16px / 12px horizontal padding, 14px / 13px text.
 - **Primary:** Toner Ink fill and border, Copy Paper text, semibold, a 1px toner shadow. Hover a slightly lighter toner grey; active presses down 1px.
 - **Secondary:** Copy Paper with a Paper Edge border; hover strengthens the border and adds the paper shadow.
 - **Ghost:** transparent; hover a 5% `--wash` tint.
@@ -299,17 +299,17 @@ Toner-black, firm, small-radius.
 - **Pill:** round, 32px tall, Copy Paper with a Paper Edge border and Muted Ink text; active is Toner Ink with Copy Paper text. Toggle pills expose aria-pressed.
 - **Badge:** a small rubber stamp, 3px corners, 11.5px semibold: a 1px outline in the colour at 55% and text mixed 80% towards black, no fill. No pastel tag fills anywhere.
 - **Platform mark** (`PlatformIcon`): stamped like a Badge, never a filled app tile: a square outline in the platform colour at 55% (1px at 20px, 1.5px at 28px) around a lucide glyph or initial in the colour mixed 80% towards black, no fill, so it reads on Copy Paper, Sky and Salmon alike.
-- **Class chip:** Sky at 80%, 2px corners, 12px text, a course-colour dot (Ballpoint Blue when unmapped), the time range in tabular semibold.
+- **Class chip:** Sky at 80%, 5px corners, 12px text, a course-colour dot (Ballpoint Blue when unmapped), the time range in tabular semibold.
 
 ### Cards / Containers
-- **Corner Style:** 2px.
+- **Corner Style:** 5px.
 - **Background:** Copy Paper on felt.
 - **Shadow Strategy:** the Sheet shadow; interactive cards take the Lift shadow on hover.
 - **Border:** none; the shadow is the edge.
 - **Internal Padding:** 20px, 24px from sm.
 
 ### Inputs / Fields
-- **Style:** Copy Paper, 1px Paper Edge border, 4px corners, 8px 12px padding, 14px text, a faint inset shadow; Muted Dim placeholders; the caret is Pushpin Red.
+- **Style:** Copy Paper, 1px Paper Edge border, 8px corners, 8px 12px padding, 14px text, a faint inset shadow; Muted Dim placeholders; the caret is Pushpin Red.
 - **Touch:** on coarse pointers every text field, select and textarea is 16px (iOS zooms into anything smaller and stays zoomed), and checkboxes are 18px.
 - **Focus:** border and a 2px outline in Toner Ink.
 - **Disabled:** Paper Inset fill, Muted Ink text.
@@ -318,10 +318,10 @@ Toner-black, firm, small-radius.
 Top-bar links are 36px tall, 14px semibold, Muted Ink; hover a 60% paper wash; the active route becomes a Copy Paper tab with the paper shadow. Tabs underline the active item with a 2px Toner Ink border; counts sit in a round chip (Toner Ink when active). Focus everywhere is a 2px Toner Ink outline offset by 2px.
 
 ### Deadline Slip (signature)
-A Copy Paper slip with 2px corners and the paper shadow, hung from a pin near its top-left. The pin carries state: the course colour while open, Pushpin Red when overdue or critical, removed when done. An open overdue slip is printed on Salmon. A 2px bar along the bottom edge is as long as the time left within the coming week (red-tinted when hot). Ticking it off draws a strike through the title, pops the pin up and away, and lets the slip hang loose: tilted -2.2deg, 2px lower, at 72% opacity.
+A Copy Paper slip with 5px corners and the paper shadow, hung from a pin near its top-left. The pin carries state: the course colour while open, Pushpin Red when overdue or critical, removed when done. An open overdue slip is printed on Salmon. A 2px bar along the bottom edge is as long as the time left within the coming week (red-tinted when hot). Ticking it off draws a strike through the title, pops the pin up and away, and lets the slip hang loose: tilted -2.2deg, 2px lower, at 72% opacity.
 
 ### Week Board (signature)
-Day strips use lighter felt, with Canary Soft and a red pin for today, Sky for holidays and a darker strip for past days. From 80rem the week runs across seven columns, with a salmon gutter when deadlines are overdue. At narrower widths the days stack, with earlier settled days of the current week behind a disclosure. Previous weeks show their populated days directly. A week change moves the board 14px from the side the student chose.
+Day strips use lighter felt, with Canary Soft and a red pin for today, Sky for holidays and a darker strip for past days. From 80rem the week runs across one continuous strip with seven ruled columns and a salmon gutter when deadlines are overdue. Open only hides completed deadlines while keeping visible classes in place. At narrower widths the days stack, with earlier settled days of the current week behind a disclosure. Previous weeks show their populated days directly. A week change moves the board 14px from the side the student chose.
 
 ### Switches, copy fields, ruled lists
 - **Switch** (`components/ui/Switch.tsx`): settings toggles are a label with a one-line description and a 40x24 switch, Toner Ink track when on, Paper Inset with a Paper Edge Strong outline when off. Groups of switches sit on one sheet, ruled by hairlines.
@@ -329,7 +329,7 @@ Day strips use lighter felt, with Canary Soft and a red pin for today, Sky for h
 - **Lists inside a sheet** (link editor, discovery, timetable mapping, settings rows) are ruled with hairlines, never cards on paper. Adding is a dashed slot ("+ Új link", "+ Anyag hozzáadása", "+ Új naptár") that opens the form.
 
 ### Dialogs
-Copy Paper sheets with 2px corners and the Dialog shadow; a condensed 24px title over a hairline rule, sticky at the top while the sheet scrolls, with a 40px close button. Form dialogs end in `DialogActions`, a Cancel / Save row stuck to the bottom edge. From sm the sheet is centred (max 32rem or 42rem, 66rem for a review that sits beside its live preview, 3rem clear of the viewport); below sm it is a bottom sheet the full width of the screen, at most 100dvh minus 2.5rem, with equal-width actions. The page behind does not scroll. With a mouse the first text field takes focus on open; on touch the close button does (search opts back in), so the keyboard never covers the sheet unasked. A deadline's detail is the slip itself: the dialog takes a `pinColor` (the slip's state) beside a title set in the display face, and `tone="salmon"` when it is overdue; the due date leads, then ruled Tárgy / Platform / Források / Megjegyzés rows, and the actions are spelled out (Kész, Kritikus, Szerkesztés, Törlés). Opening drops the sheet 10px into place with a slight rotation (below sm it rises 48px from the bottom) while the backdrop fades. A flow with several steps stays one sheet (`view`): the title changes, each step keeps its scroll position, and "Vissza" (secondary, with an arrow) returns to the previous step instead of a second dialog. A sheet holding unsaved work asks before closing; the backdrop closes a sheet only when the press started on it.
+Copy Paper sheets with 5px corners and the Dialog shadow; a condensed 24px title over a hairline rule, sticky at the top while the sheet scrolls, with a 40px close button. Form dialogs end in `DialogActions`, a Cancel / Save row stuck to the bottom edge. From sm the sheet is centred (max 32rem or 42rem, 66rem for a review that sits beside its live preview, 3rem clear of the viewport); below sm it is a bottom sheet the full width of the screen, at most 100dvh minus 2.5rem, with equal-width actions. The page behind does not scroll. With a mouse the first text field takes focus on open; on touch the close button does (search opts back in), so the keyboard never covers the sheet unasked. A deadline's detail is the slip itself: the dialog takes a `pinColor` (the slip's state) beside a title set in the display face, and `tone="salmon"` when it is overdue; the due date leads, then ruled Tárgy / Platform / Források / Megjegyzés rows, and the actions are spelled out (Kész, Kritikus, Szerkesztés, Törlés). Opening drops the sheet 10px into place with a slight rotation (below sm it rises 48px from the bottom) while the backdrop fades. A flow with several steps stays one sheet (`view`): the title changes, each step keeps its scroll position, and "Vissza" (secondary, with an arrow) returns to the previous step instead of a second dialog. A sheet holding unsaved work asks before closing; the backdrop closes a sheet only when the press started on it.
 
 ### Requirements sheet (course page)
 Generated from the rule set, so every valid rule set reads the same. **Standing:** one sheet, one block per grade (side by side from a 42rem container): the name and a stamp (Végleges in Success Green, Várható in toner, Nyitott muted), then a ruler of 44px cells, "nincs" (only when it can happen) and 1–5 in the condensed face; out of reach on Paper Inset in Muted Dim, reachable on Copy Paper with a strong edge, the current grade in a 2px toner outline (Danger Red at 1 or "nincs"), filled toner when final. Conditions follow as a checklist (Success Green check, red cross, dashed open circle), unmet first. **Ledger:** "Eredményeid" on one sheet, grouped by kind under 13px semibold muted group names, hairline-ruled rows in two columns from 42rem: name, stamp and a one-line rule ("max. 60 pont · min. 17", plus the linked date) on the left, the input on the right, the calendar link as a 32px icon (CalendarPlus muted, CalendarCheck in ink once linked). Series, attendance and bonus span both columns with their cells or chips under the name and the running total on the right; adding is a dashed slot. **Így számoljuk:** collapsible (open from lg), grades on the left (paths on Paper Inset, the one that counts now with a strong ring), tables as rulers (rows reachable now on Copy Paper, the exact one in toner) and derived values with their current range on the right; the source and Szerkesztés / Újraolvasás / Törlés stay visible under it.

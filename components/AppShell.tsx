@@ -1,5 +1,6 @@
 "use client";
 
+import { LanguageToggle } from "@/components/LanguageToggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -155,7 +156,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 w-full max-w-[1240px] items-center gap-2 px-4 sm:gap-6 sm:px-6 md:h-16">
           <Wordmark />
           {!bare && (
-          <nav aria-label={t.nav.label} className="ml-4 hidden items-center gap-1 md:flex">
+          <nav aria-label={t.nav.label} className="hidden items-center gap-1 md:flex lg:ml-4">
             {NAV_LINKS.map((link) => {
               const isActive = isActiveLink(link.href, pathname);
               return (
@@ -163,12 +164,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative inline-flex h-9 items-center rounded-[var(--radius)] px-3 text-body font-semibold transition-colors duration-150 ${
+                  className={`relative inline-flex h-9 items-center gap-2 rounded-full px-3 text-body font-semibold transition-colors duration-150 ${
                     isActive
                       ? "bg-card text-heading shadow-[var(--shadow-paper)]"
                       : "text-muted hover:bg-card/60 hover:text-heading"
                   }`}
                 >
+                  <link.icon aria-hidden="true" className="hidden size-4 lg:block" />
                   {t.nav[link.key]}
                 </Link>
               );
@@ -178,6 +180,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             {!bare && <SyncStatus compact />}
             {dataReady && !bare && <RemindersMenu />}
+            {pathname === "/belepes" && <LanguageToggle />}
             <ThemeToggle />
             {!bare && <CommandPalette />}
             {!bare && <NewDeadlineButton />}

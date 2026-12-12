@@ -3,11 +3,10 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Loader2, MailCheck } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
 import { hardNavigate, safeReturnPath } from "@/lib/account/path";
 import { dropForeignCache, login, register, requestMagicLink, requestPasswordReset } from "@/lib/account/client";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { LanguageToggle } from "@/components/LanguageToggle";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -50,12 +49,14 @@ export function AuthForm() {
   const [view, setView] = useState<View>(searchParams.get("mod") === "regisztracio" ? "regisztracio" : "belepes");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [sent, setSent] = useState<Sent | null>(null);
 
   function go(next: View) {
+    setRevealed(false);
     setView(next);
     setError(null);
     setUnconfirmed(false);
@@ -143,7 +144,7 @@ export function AuthForm() {
 
   return (
     <Card as="form" onSubmit={submit} className="flex flex-col gap-5" noValidate={false}>
-      <SectionHeading as="h1" title={titles[current]} sub={subs[current]} actions={<LanguageToggle />} />
+      <SectionHeading as="h1" title={titles[current]} sub={subs[current]} />
 
       {showPassword ? (
         <Segment view={current} onChange={go} />
@@ -162,6 +163,7 @@ export function AuthForm() {
         <Label htmlFor="auth-email">{t.auth.email}</Label>
         <Input
           id="auth-email"
+          className="min-h-11"
           type="email"
           name="email"
           autoComplete="email"
@@ -176,18 +178,26 @@ export function AuthForm() {
       {showPassword && (
         <div>
           <Label htmlFor="auth-password">{t.auth.password}</Label>
-          <Input
-            id="auth-password"
-            type="password"
-            name="password"
-            autoComplete={current === "belepes" ? "current-password" : "new-password"}
-            required
-            minLength={current === "regisztracio" ? 10 : undefined}
-            maxLength={200}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-describedby={current === "regisztracio" ? "auth-password-hint" : undefined}
-          />
+          <div className="relative">
+            <Input
+              id="auth-password"
+              className="min-h-11 pr-12"
+              type={revealed ? "text" : "password"}
+              name="password"
+              autoComplete={current === "belepes" ? "current-password" : "new-password"}
+              required
+              minLength={current === "regisztracio" ? 10 : undefined}
+              maxLength={200}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-describedby={current === "regisztracio" ? "auth-password-hint" : undefined}
+            />
+            <button type="button" aria-label={revealed ? t.auth.hidePassword : t.auth.showPassword}
+              className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-[var(--radius)] text-muted hover:text-heading"
+              onClick={() => setRevealed(!revealed)}>
+              {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            </button>
+          </div>
           {current === "regisztracio" && (
             <p id="auth-password-hint" className="mt-1.5 text-small text-muted">
               {t.auth.passwordHint}
@@ -207,7 +217,7 @@ export function AuthForm() {
         </div>
       )}
 
-      <Button type="submit" disabled={busy} className="w-full">
+      <Button type="submit" disabled={busy} className="min-h-11 w-full">
         {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {submitLabel}
       </Button>
