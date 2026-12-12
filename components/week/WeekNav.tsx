@@ -3,7 +3,6 @@
 import { addDays } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { buttonClasses } from "@/components/ui/Button";
 
 export interface WeekNavProps {
   weekStart: Date;
@@ -15,9 +14,9 @@ export interface WeekNavProps {
 export function WeekNav({ weekStart, currentWeekStart, onChange }: WeekNavProps) {
   const t = useT();
   const isCurrent = weekStart.getTime() === currentWeekStart.getTime();
-  const iconButton = buttonClasses({ variant: "secondary", size: "sm", className: "!px-2 pointer-coarse:size-11" });
+  const iconButton = "grid size-9 place-items-center rounded-full transition-colors hover:bg-inset active:bg-strip pointer-coarse:size-11";
   return (
-    <div className="flex items-center gap-1.5" role="group" aria-label={t.week.pickWeek}>
+    <div className="inline-flex items-center rounded-full bg-card p-0.5 text-heading shadow-[var(--shadow-paper)]" role="group" aria-label={t.week.pickWeek}>
       <button
         type="button"
         aria-label={t.week.previous}
@@ -30,7 +29,7 @@ export function WeekNav({ weekStart, currentWeekStart, onChange }: WeekNavProps)
         type="button"
         disabled={isCurrent}
         onClick={() => onChange(currentWeekStart)}
-        className={buttonClasses({ variant: "secondary", size: "sm", className: "pointer-coarse:min-h-11" })}
+        className="min-h-9 rounded-full px-3 text-small font-semibold transition-colors enabled:hover:bg-inset disabled:text-muted pointer-coarse:min-h-11"
       >
         {t.week.thisWeek}
       </button>

@@ -1,3 +1,5 @@
+import { trackerPlanningEn } from "./trackerPlanning.en";
+import { requirementSystemEn } from "./requirementSystem.en";
 import { attendanceEn } from "./attendance.en";
 import type { Messages } from "./index";
 import { plural } from "./plural";
@@ -7,6 +9,8 @@ import { trackerEn } from "./tracker.en";
 
 export const en: Messages = {
   attendance: attendanceEn,
+  trackerPlanning: trackerPlanningEn,
+  requirementSystem: requirementSystemEn,
   meta: {
     manifestDescription: "Courses, deadlines and links in one place.",
     description: "Courses, deadlines and links in one place, on top of Neptun, Canvas, Moodle and Teams.",
@@ -172,6 +176,9 @@ export const en: Messages = {
     criticalCount: (n) => `${n} critical`,
     openThisWeek: (n) => `${n} open ${plural(n, "deadline", "deadlines")} this week.`,
     next: "Next",
+    noOpenDay: "No open deadlines",
+    openOnlyTitle: "Hide completed deadlines",
+    openOnly: "Open only",
     classesToggle: "Classes",
     classesToggleTitle: "Show timetable classes in the week view",
     emptyDay: "No deadlines",
@@ -808,6 +815,8 @@ export const en: Messages = {
     backToSignIn: "Back to sign in",
     sendLink: "Send link",
     email: "Email address",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
     password: "Password",
     passwordHint: "At least 10 characters.",
     resendConfirmation: "Resend confirmation link",

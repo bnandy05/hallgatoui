@@ -11,6 +11,7 @@ import { useDedupedDeadlines } from "@/lib/useDedupedDeadlines";
 import { getPlatform, platformName } from "@/lib/platforms";
 import { nextSessionFor } from "@/lib/ical/neptun";
 import { formatRelative, nextDeadlineFor, urgencyOf, type Urgency } from "@/lib/radar";
+import { rulesForCourse } from "@/lib/rules/system";
 import { courseStanding } from "@/lib/rules/standing";
 import type { Course, CourseLink } from "@/lib/types";
 import { AttendanceOverview } from "@/components/attendance/AttendanceOverview";
@@ -67,22 +68,22 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
   const extra = course.links.length - MAX_LAUNCHERS;
   // Only once something is recorded: before that every course would read "1–5".
   const standing = useMemo(() => {
-    const own = rules.find((r) => r.courseId === course.id);
-    const results = allResults.filter((r) => r.courseId === course.id);
+    const own = rulesForCourse(rules, course.id);
+    const results = allResults.filter((r) => r.courseId === own?.courseId);
     const standing = own && results.some((r) => r.state === "recorded") ? courseStanding(own, results, now, locale) : null;
     // "1–5" with nothing at risk says nothing yet.
     return standing && (standing.grade !== "1–5" || standing.risk) ? standing : null;
   }, [rules, allResults, course.id, now, locale]);
 
   return (
-    <li className="slip flex min-w-0 flex-col bg-card px-4 pb-3.5 pt-4">
-      <span aria-hidden="true" className="pin -top-[4px] left-4" style={{ "--pin-color": course.color } as CSSProperties} />
+    <li className="slip course-card flex min-w-0 flex-col bg-card px-4 pb-3.5 pt-5" style={{ "--course": course.color } as CSSProperties}>
+      <span aria-hidden="true" className="pin -top-[4px] right-6" style={{ "--pin-color": course.color } as CSSProperties} />
 
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <Link
             href={`/targy/${course.id}`}
-            className="line-clamp-2 text-lead font-bold leading-snug text-heading [overflow-wrap:anywhere] hover:underline"
+            className="line-clamp-2 font-display text-subhead leading-snug text-heading [overflow-wrap:anywhere] hover:underline"
           >
             {course.name}
           </Link>
@@ -102,7 +103,7 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
         </IconButton>
       </div>
 
-      <div className="mt-3 min-w-0 border-t border-border/70 pt-3 text-body">
+      <div className="mt-3 min-w-0 border-t border-dashed border-border pt-3 text-body">
         {next ? (
           <>
             <p className="truncate font-medium text-foreground" title={next.title}>
@@ -173,7 +174,7 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
 /** Every course as an index card on the felt: launch its platforms without opening it, see what's next. */
 export function CourseTable({ courses, now }: { courses: Course[]; now: Date }) {
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(16.5rem,1fr))] gap-x-4 gap-y-5">
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16.5rem),1fr))] gap-x-5 gap-y-8 pt-2">
       {courses.map((course) => (
         <CourseCard key={course.id} course={course} now={now} />
       ))}

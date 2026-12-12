@@ -1,3 +1,5 @@
+import { trackerPlanningHu } from "./trackerPlanning.hu";
+import { requirementSystemHu } from "./requirementSystem.hu";
 import { attendanceHu } from "./attendance.hu";
 // The source dictionary. Grouped by area, accessed as `t.nav.week`; strings with variables or
 // counts are functions. `en.ts` is typed against this file, so a missing or extra key fails the build.
@@ -8,6 +10,8 @@ import { trackerHu } from "./tracker.hu";
 
 export const hu = {
   attendance: attendanceHu,
+  trackerPlanning: trackerPlanningHu,
+  requirementSystem: requirementSystemHu,
   meta: {
     manifestDescription: "Tárgyak, határidők és linkek egy helyen.",
     description: "Tárgyak, határidők és linkek egy helyen – a Neptun, a Canvas, a Moodle és a Teams mellé.",
@@ -173,6 +177,9 @@ export const hu = {
     criticalCount: (n: number) => `${n} kritikus`,
     openThisWeek: (n: number) => `${n} nyitott határidő ezen a héten.`,
     next: "Következő",
+    noOpenDay: "Nincs nyitott határidő",
+    openOnlyTitle: "Kész határidők elrejtése",
+    openOnly: "Csak nyitott",
     classesToggle: "Órák",
     classesToggleTitle: "Órarendi órák a heti nézetben",
     emptyDay: "Nincs határidő",
@@ -808,6 +815,8 @@ export const hu = {
     backToSignIn: "Vissza a belépéshez",
     sendLink: "Link küldése",
     email: "Email cím",
+    showPassword: "Jelszó megjelenítése",
+    hidePassword: "Jelszó elrejtése",
     password: "Jelszó",
     passwordHint: "Legalább 10 karakter.",
     resendConfirmation: "Megerősítő link újraküldése",

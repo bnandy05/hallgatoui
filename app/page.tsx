@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarClock, CalendarPlus, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarClock, CalendarPlus, ListFilter, Plus, Sparkles } from "lucide-react";
 import { addDays, format } from "date-fns";
 import { useStore } from "@/lib/store";
 import { dateLocale } from "@/lib/i18n";
@@ -26,6 +26,7 @@ import { Pill } from "@/components/ui/Pill";
 import { CourseTable } from "@/components/week/CourseTable";
 import { WeekBoard } from "@/components/week/WeekBoard";
 import { WeekNav } from "@/components/week/WeekNav";
+import { StudentActions } from "@/components/week/StudentActions";
 import { WorkloadNote } from "@/components/week/WorkloadNote";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -68,7 +69,7 @@ function NextNotice({ deadline, now, onOpen }: { deadline: Deadline; now: Date; 
         <span className="line-clamp-2 text-lead font-semibold leading-snug text-heading [overflow-wrap:anywhere] group-hover:underline">
           {deadline.title.replace(/(\d+\.) /g, "$1\u00a0")}
         </span>
-        <span className="truncate text-small text-muted">
+        <span className="max-w-full truncate text-small text-muted">
           {[course?.name, format(due, "EEEE HH:mm", { locale: dl })].filter(Boolean).join(" · ")}
         </span>
       </button>
@@ -88,6 +89,8 @@ export default function WeekHome() {
   const timetableSources = useStore((s) => s.timetableSources);
   const classSessions = useMemo(() => visibleSessions(allSessions, timetableSources), [allSessions, timetableSources]);
   const firstCalendar = hydrated && !demo && !hasFeeds && timetableSources.length === 0 && deadlines.length === 0;
+  const [openOnly, setOpenOnly] = useState(false);
+  const boardDeadlines = useMemo(() => openOnly ? deadlines.filter(d => !d.done) : deadlines, [deadlines, openOnly]);
   const showClasses = useStore((s) => s.showClasses);
   const setShowClasses = useStore((s) => s.setShowClasses);
   const now = useMinuteNow();
@@ -156,7 +159,7 @@ export default function WeekHome() {
     );
 
   return (
-    <div className="flex flex-col gap-14 sm:gap-20">
+    <div className="flex flex-col gap-12 sm:gap-14">
       <section className="flex flex-col gap-5" aria-labelledby="week-heading">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <SectionHeading as="h1" id="week-heading" title={range} sub={subWithWork} />
@@ -169,18 +172,27 @@ export default function WeekHome() {
           <>
             <DiscoveryBanner />
             <TimetableBanner />
+            {isCurrent && <StudentActions now={now} sessions={classSessions} deadlines={deadlines} />}
           </>
         )}
 
         {!firstCalendar && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <WeekNav weekStart={weekStart} currentWeekStart={currentWeekStart} onChange={setWeekStart} />
-            {hydrated && classSessions.length > 0 && (
-              <Pill active={showClasses} onClick={() => setShowClasses(!showClasses)} title={t.home.classesToggleTitle}>
-                <CalendarClock className="h-3.5 w-3.5" />
-                {t.home.classesToggle}
-              </Pill>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {hydrated && (deadlines.length > 0 || openOnly) && (
+                <Pill title={t.home.openOnlyTitle} active={openOnly} onClick={() => setOpenOnly(!openOnly)} className="min-h-9 pointer-coarse:min-h-11">
+                  <ListFilter aria-hidden="true" className="size-4" />
+                  {t.home.openOnly}
+                </Pill>
+              )}
+              {hydrated && classSessions.length > 0 && (
+                <Pill active={showClasses} onClick={() => setShowClasses(!showClasses)} title={t.home.classesToggleTitle} className="min-h-9 pointer-coarse:min-h-11">
+                  <CalendarClock aria-hidden="true" className="size-4" />
+                  {t.home.classesToggle}
+                </Pill>
+              )}
+            </div>
           </div>
         )}
 
@@ -191,15 +203,15 @@ export default function WeekHome() {
         ) : (
           <>
             <div data-tour="week-board">
-            <WeekBoard
-              weekStart={weekStart}
-              deadlines={deadlines}
-              sessions={showClasses ? classSessions : undefined}
-              now={now}
-              gutter
-              emptyDay={t.home.emptyDay}
-              label={t.home.boardLabel(range)}
-            />
+              <WeekBoard
+                weekStart={weekStart}
+                deadlines={boardDeadlines}
+                sessions={showClasses ? classSessions : undefined}
+                now={now}
+                gutter
+                emptyDay={openOnly ? t.home.noOpenDay : t.home.emptyDay}
+                label={t.home.boardLabel(range)}
+              />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 text-body">
               {deadlines.length === 0 ? (
@@ -215,7 +227,7 @@ export default function WeekHome() {
               <button
                 type="button"
                 onClick={() => setWeekStart(nextWeekStart)}
-                className="inline-flex items-center gap-1.5 font-semibold text-heading hover:underline"
+                className="inline-flex items-center gap-1.5 py-2 font-semibold text-heading hover:underline"
               >
                 {t.home.nextWeek(nextWeekCount)}
                 <ArrowRight className="h-4 w-4" />
