@@ -465,7 +465,7 @@ function ChecklistRow({
         }}
         aria-label={t.checklist.edit}
         data-no-autofocus
-        className={`min-w-0 flex-1 bg-transparent py-2 text-body outline-none focus-visible:underline ${
+        className={`min-w-0 flex-1 rounded-[var(--radius)] bg-transparent px-2 py-2 text-body hover:bg-inset focus:bg-inset focus:outline-2 focus:outline-accent ${
           done ? "text-muted line-through" : "text-foreground"
         }`}
       />

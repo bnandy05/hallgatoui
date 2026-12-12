@@ -81,15 +81,16 @@ export function DeadlineChip({ deadline, now, showCourse = true, showDate = fals
       ref={slipRef}
       id={deadlineAnchorId(deadline.id)}
       data-done={deadline.done}
-      className={`slip group px-2.5 pb-2.5 pt-3 ${overdue && !deadline.done ? "bg-salmon" : "bg-card"}`}
+      className={`slip deadline-slip px-2.5 pb-2.5 pt-3 ${overdue && !deadline.done ? "bg-salmon" : "bg-card"}`}
     >
       <span
         aria-hidden="true"
         className="pin -top-[4px] left-[11px]"
         style={{ "--pin-color": pinColor } as CSSProperties}
       />
-      <div className="flex items-start gap-2">
+      <div className="flex items-start gap-1">
         <Checkbox
+          className="-ml-2 -mt-1.5 pointer-coarse:-mt-2"
           checked={deadline.done}
           onChange={() => toggleDoneWithUndo(deadline.id)}
           aria-label={deadline.done ? t.week.markNotDone(deadline.title) : t.week.markDone(deadline.title)}
@@ -98,12 +99,13 @@ export function DeadlineChip({ deadline, now, showCourse = true, showDate = fals
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className={`line-clamp-3 w-full text-left text-small font-semibold leading-snug [overflow-wrap:anywhere] hover:underline ${
+            aria-haspopup="dialog"
+            className={`deadline-open block w-full text-left text-small font-semibold leading-snug [overflow-wrap:anywhere] hover:underline ${
               deadline.done ? "text-muted" : "text-heading"
             }`}
           >
-            <span className="strike" data-done={deadline.done}>
-              {deadline.title}
+            <span className="line-clamp-3">
+              <span className="strike" data-done={deadline.done}>{deadline.title}</span>
             </span>
           </button>
           <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-1.5 text-fine text-muted">
@@ -136,7 +138,7 @@ export function DeadlineChip({ deadline, now, showCourse = true, showDate = fals
               </span>
             )}
           </div>
-          <div className="flex flex-wrap items-center empty:hidden [&>*]:mt-1.5">
+          <div className="relative z-[1] flex flex-wrap items-center empty:hidden [&>*]:mt-1.5">
             <DuplicateSources deadline={deadline} small />
           </div>
         </div>

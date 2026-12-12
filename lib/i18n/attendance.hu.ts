@@ -5,6 +5,8 @@ export const attendanceHu = {
   unrecorded: "Nincs rögzítve", more: "További lehetőségek", clear: "Rögzítés törlése",
   saved: "Jelenlét mentve", cleared: "Rögzítés törölve", undo: "Visszavonás",
   absences: (n: number, limit?: number) => limit === undefined ? `${n} hiányzás` : `${n} / ${limit} hiányzás`,
+  allowance: (n: number) => n < 0 ? `${-n} a határ felett` : n === 0 ? "Nincs több keret" : `Még ${n} fér bele`,
+  pendingCount: (n: number) => `${n} rögzítetlen óra`,
   remaining: (n: number) => n < 0 ? `${-n} hiányzással a határ fölött` : n === 0 ? "Több hiányzás nem fér bele" : `Még ${n} hiányzás fér bele`,
   missing: (n: number) => `${n} alkalom még nincs rögzítve`,
   setLimit: "Hiányzási határ megadása", editLimit: "Határ módosítása", limitLabel: "Megengedett hiányzások",

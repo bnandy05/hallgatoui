@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { Link2, Pencil, Plus } from "lucide-react";
+import { CalendarClock, CalendarDays, ChevronRight, Link2, Pencil, Plus } from "lucide-react";
 import { format } from "date-fns";
 import { useStore } from "@/lib/store";
 import { dateLocale } from "@/lib/i18n";
@@ -15,6 +15,7 @@ import { rulesForCourse } from "@/lib/rules/system";
 import { courseStanding } from "@/lib/rules/standing";
 import type { Course, CourseLink } from "@/lib/types";
 import { AttendanceOverview } from "@/components/attendance/AttendanceOverview";
+import { DeadlineDetailDialog } from "@/components/DeadlineItem";
 import { CourseDialog } from "@/components/CourseDialog";
 import { LinkEditor } from "@/components/LinkEditor";
 import { PlatformIcon } from "@/components/PlatformIcon";
@@ -43,7 +44,7 @@ function Launcher({ link }: { link: CourseLink }) {
       rel="noopener noreferrer"
       aria-label={t.courseCard.openPlatform(name)}
       title={name}
-      className="lift-sm inline-flex rounded-[var(--radius)] p-0.5 hover:shadow-[var(--shadow-paper)] focus-visible:outline-2 focus-visible:outline-accent pointer-coarse:p-1"
+      className="course-action grid size-9 place-items-center pointer-coarse:size-11"
     >
       <PlatformIcon platform={platform} size="md" />
     </a>
@@ -58,6 +59,8 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
   const classSessions = useStore((s) => s.classSessions);
   const rules = useStore((s) => s.requirementRules);
   const allResults = useStore((s) => s.requirementResults);
+  const [selected, setSelected] = useState<{ id: string; open: boolean } | null>(null);
+  const detail = selected && deadlines.find((d) => d.id === selected.id);
   const [editOpen, setEditOpen] = useState(false);
   const [linksOpen, setLinksOpen] = useState(false);
 
@@ -76,55 +79,52 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
   }, [rules, allResults, course.id, now, locale]);
 
   return (
-    <li className="slip course-card flex min-w-0 flex-col bg-card px-4 pb-3.5 pt-5" style={{ "--course": course.color } as CSSProperties}>
-      <span aria-hidden="true" className="pin -top-[4px] right-6" style={{ "--pin-color": course.color } as CSSProperties} />
-
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <Link
-            href={`/targy/${course.id}`}
-            className="line-clamp-2 font-display text-subhead leading-snug text-heading [overflow-wrap:anywhere] hover:underline"
-          >
-            {course.name}
-          </Link>
-          {meta && <p className="mt-0.5 truncate text-fine tabular-nums text-muted-dim">{meta}</p>}
-        </div>
-        <span
-          title={t.courseCard.openDeadlines}
-          aria-label={t.courseCard.openDeadlinesAria(open)}
-          key={open}
-          className={`count-pop mt-0.5 min-w-[1.6rem] shrink-0 rounded-full px-1.5 py-0.5 text-center text-fine font-semibold tabular-nums ${
-            open > 0 ? "bg-canary text-heading" : "text-muted-dim"
-          }`}
-        >
-          {open}
-        </span>
-        <IconButton onClick={() => setEditOpen(true)} aria-label={t.courseCard.edit(course.name)} className="-mr-1.5 -mt-1">
-          <Pencil className="h-4 w-4" />
+    <li className="course-card flex min-w-0 flex-col" style={{ "--course": course.color } as CSSProperties}>
+      <div className="course-header flex items-start gap-1 px-3 py-3">
+        <Link href={`/targy/${course.id}`} className="course-action flex min-h-11 min-w-0 flex-1 items-start gap-2 p-2">
+          <span className="min-w-0 flex-1">
+            <span className="line-clamp-2 font-display text-subhead text-heading [overflow-wrap:anywhere]">{course.name}</span>
+            {meta && <span className="mt-1.5 block truncate text-fine tabular-nums text-muted">{meta}</span>}
+          </span>
+          <span key={open} title={t.courseCard.openDeadlines}
+            className={`count-pop min-w-6 shrink-0 rounded-full px-1.5 py-0.5 text-center text-fine font-bold tabular-nums ${open ? "bg-canary text-heading" : "text-muted"}`}>
+            <span aria-hidden="true">{open}</span>
+            <span className="sr-only">{t.courseCard.openDeadlinesAria(open)}</span>
+          </span>
+        </Link>
+        <IconButton onClick={() => setEditOpen(true)} aria-label={t.courseCard.edit(course.name)} className="mt-0.5">
+          <Pencil className="size-4" />
         </IconButton>
       </div>
 
-      <div className="mt-3 min-w-0 border-t border-dashed border-border pt-3 text-body">
+      <div className="flex flex-1 flex-col px-2.5 py-2">
         {next ? (
-          <>
-            <p className="truncate font-medium text-foreground" title={next.title}>
-              {next.title}
-            </p>
-            <p className={`text-fine font-semibold ${URGENCY_TEXT_CLASS[urgencyOf(next, now)]}`}>
-              {formatRelative(new Date(next.due), now, locale)}
-            </p>
-          </>
+          <button type="button" onClick={() => setSelected({ id: next.id, open: true })} aria-haspopup="dialog"
+            className="course-action flex min-h-12 items-center gap-2.5 px-2.5 py-2 text-left">
+            <CalendarClock className="size-4 shrink-0 text-muted" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-body font-semibold text-heading" title={next.title}>{next.title}</span>
+              <span className={`block text-small font-medium ${URGENCY_TEXT_CLASS[urgencyOf(next, now)]}`}>
+                {formatRelative(new Date(next.due), now, locale)}
+              </span>
+            </span>
+            <ChevronRight className="size-4 shrink-0 text-muted" aria-hidden="true" />
+          </button>
         ) : (
-          <p className="text-small text-muted-dim">{t.courseCard.noUpcoming}</p>
+          <p className="flex min-h-12 items-center gap-2.5 px-2.5 text-small text-muted">
+            <CalendarClock className="size-4 shrink-0" aria-hidden="true" />{t.courseCard.noUpcoming}
+          </p>
         )}
         {nextClass && (
-          <p className="mt-1 truncate text-fine text-muted-dim">
-            {t.courseCard.classLabel}: {format(new Date(nextClass.start), "EEE HH:mm", { locale: dateLocale(locale) })}
-            {nextClass.room && ` · ${nextClass.room}`}
+          <p className="flex items-center gap-2.5 px-2.5 py-1.5 text-small text-muted">
+            <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{t.courseCard.classLabel}: {format(new Date(nextClass.start), "EEE HH:mm", { locale: dateLocale(locale) })}
+              {nextClass.room && ` · ${nextClass.room}`}
+            </span>
           </p>
         )}
         {standing && (
-          <Link href={`/targy/${course.id}`} className="mt-2 block rounded-[var(--radius)] text-fine hover:underline">
+          <Link href={`/targy/${course.id}#course-requirements`} className="course-action block px-2.5 py-2 text-small">
             <span className="text-muted">{standing.label}: </span>
             <span className="font-semibold tabular-nums text-heading">{standing.grade}</span>
             {!standing.final && standing.grade.includes("–") && <span className="text-muted"> {t.courseCard.possible}</span>}
@@ -135,11 +135,12 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
             )}
           </Link>
         )}
+        <div className="mt-auto">
+          <AttendanceOverview courseId={course.id} now={now} />
+        </div>
       </div>
 
-      <AttendanceOverview courseId={course.id} now={now} />
-
-      <div className="mt-auto flex flex-wrap items-center gap-1 pt-3">
+      <div className="mx-3 flex flex-wrap items-center gap-1 border-t border-dashed border-border py-2">
         {course.links.slice(0, MAX_LAUNCHERS).map((link) => (
           <Launcher key={link.id} link={link} />
         ))}
@@ -147,7 +148,7 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
           <Link
             href={`/targy/${course.id}`}
             aria-label={t.courseCard.moreLinks(extra, course.name)}
-            className="inline-flex h-7 items-center rounded-[var(--radius)] border border-border px-1.5 text-fine font-semibold text-muted hover:border-border-strong hover:text-heading"
+            className="course-action grid size-9 place-items-center text-small font-semibold text-muted pointer-coarse:size-11"
           >
             +{extra}
           </Link>
@@ -157,13 +158,21 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
           onClick={() => setLinksOpen(true)}
           aria-label={course.links.length > 0 ? t.courseCard.editLinksFor(course.name) : t.courseCard.addLinkFor(course.name)}
           title={course.links.length > 0 ? t.courseCard.editLinks : t.courseCard.addLink}
-          className="ml-0.5 inline-flex h-7 items-center gap-1 rounded-[var(--radius)] border border-dashed border-border-strong px-1.5 text-fine font-medium text-muted transition-colors hover:border-accent hover:text-heading pointer-coarse:h-9 pointer-coarse:px-2.5"
+          className="course-action ml-auto inline-flex h-9 min-w-9 items-center justify-center gap-1 px-2 text-small font-medium text-muted pointer-coarse:min-h-11 pointer-coarse:min-w-11"
         >
           {course.links.length > 0 ? <Link2 className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           {course.links.length === 0 && t.courseCard.link}
         </button>
       </div>
 
+      {detail && (
+        <DeadlineDetailDialog
+          key={detail.id}
+          deadline={detail}
+          open={selected.open}
+          onClose={() => setSelected({ id: detail.id, open: false })}
+        />
+      )}
       <CourseDialog open={editOpen} onClose={() => setEditOpen(false)} course={course} />
       <Dialog open={linksOpen} onClose={() => setLinksOpen(false)} title={t.courseCard.linksTitle(course.name)}>
         <LinkEditor courseId={course.id} />
@@ -175,7 +184,7 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
 /** Every course as an index card on the felt: launch its platforms without opening it, see what's next. */
 export function CourseTable({ courses, now }: { courses: Course[]; now: Date }) {
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16.5rem),1fr))] gap-x-5 gap-y-8 pt-2">
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-x-5 gap-y-7 pt-2">
       {courses.map((course) => (
         <CourseCard key={course.id} course={course} now={now} />
       ))}

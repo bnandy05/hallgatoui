@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, Bell, CalendarDays, ChevronRight, CircleUserRound, Database, LayoutGrid, Palette, Rss } from "lucide-react";
 import { useDataReady } from "@/lib/useDataReady";
 import { useSyncLabel } from "@/components/SyncStatus";
 import { AccountSettings } from "@/components/settings/AccountSettings";
@@ -24,6 +24,16 @@ import { TabPanel, Tabs } from "@/components/ui/Tabs";
 
 const SECTIONS = ["fiok", "naptarak", "exportalas", "ertesitesek", "megjelenes", "platformok", "adatok"] as const;
 type SectionKey = (typeof SECTIONS)[number];
+
+const sectionIcons = {
+  fiok: CircleUserRound, naptarak: CalendarDays, exportalas: Rss, ertesitesek: Bell,
+  megjelenes: Palette, platformok: LayoutGrid, adatok: Database,
+};
+
+function SectionIcon({ id }: { id: SectionKey }) {
+  const Icon = sectionIcons[id];
+  return <Icon className="size-[18px] shrink-0" aria-hidden="true" />;
+}
 
 // Anchors used by links elsewhere in the app, mapped onto their tab.
 const HASH_ALIASES: Record<string, SectionKey> = {
@@ -76,7 +86,7 @@ function backToIndex() {
 
 function SettingsSkeleton() {
   return (
-    <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+    <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <div className="h-40 rounded-[var(--radius-slip)] bg-strip/80" />
       <div className="h-72 rounded-[var(--radius-slip)] bg-strip/80" />
     </div>
@@ -163,9 +173,10 @@ export default function WeekSettingsPage() {
                     <button
                       type="button"
                       onClick={() => openSection(section.id)}
-                      className="flex w-full items-center gap-3 px-5 py-4 text-left"
+                      className="flex w-full items-center gap-3 rounded-[var(--radius)] px-5 py-4 text-left hover:bg-inset"
                     >
-                      <span className="min-w-0 flex-1">
+                      <SectionIcon id={section.id} />
+                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                         <span className="block text-lead font-semibold text-heading">{section.label}</span>
                         <span className="mt-0.5 flex items-center gap-1.5 text-small text-muted">
                           {section.on !== undefined && status(section.on)}
@@ -181,7 +192,7 @@ export default function WeekSettingsPage() {
           )}
 
           <div
-            className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10 ${
+            className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10 ${
               hasHash ? "" : "max-lg:hidden"
             }`}
           >
@@ -191,22 +202,18 @@ export default function WeekSettingsPage() {
                 orientation="vertical"
                 value={active}
                 onChange={selectSection}
-                items={[
-                  { id: "fiok", label: t.settings.tabs.fiok },
-                  { id: "naptarak", label: t.settings.tabs.naptarak, count: feedCount > 0 ? feedCount : undefined },
-                  { id: "exportalas", label: t.settings.tabs.exportalas },
-                  {
-                    id: "ertesitesek",
-                    label: (
-                      <span className="inline-flex items-center gap-2">
-                        {t.settings.tabs.ertesitesek} {status(notificationsOn && permission === "granted")}
-                      </span>
-                    ),
-                  },
-                  { id: "megjelenes", label: t.settings.tabs.megjelenes },
-                  { id: "platformok", label: t.settings.tabs.platformok },
-                  { id: "adatok", label: t.settings.tabs.adatok },
-                ]}
+                className="settings-nav"
+                items={sections.map(({ id, label, on }) => ({
+                  id,
+                  label: (
+                    <>
+                      <SectionIcon id={id} />
+                      <span className="min-w-0 flex-1 whitespace-normal text-left">{label}</span>
+                      {on !== undefined && status(on)}
+                    </>
+                  ),
+                  count: id === "naptarak" && feedCount > 0 ? feedCount : undefined,
+                }))}
               />
             </div>
 

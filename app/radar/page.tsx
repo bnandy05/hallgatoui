@@ -183,14 +183,14 @@ export default function WeekRadarPage() {
           <div
             role="search"
             aria-label={t.radar.filters}
-            className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-[88px] lg:gap-4 lg:self-start lg:rounded-[var(--radius-slip)] lg:bg-card lg:px-4 lg:py-4 lg:shadow-[var(--shadow-sheet)]"
+            className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-[88px] lg:gap-4 lg:self-start lg:rounded-[var(--radius-lg)] lg:bg-card lg:px-4 lg:py-4 lg:shadow-[var(--shadow-sheet)]"
           >
             <div className="hidden lg:flex lg:flex-col lg:gap-3">{toggles}</div>
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:border-t lg:border-border lg:px-0 lg:pt-3">
               <button
                 type="button"
                 onClick={() => setFiltersOpen(true)}
-                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-small font-semibold lg:hidden ${
+                className={`inline-flex min-h-10 pointer-coarse:min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-small font-semibold lg:hidden ${
                   toggleCount > 0 ? "border-accent bg-accent text-accent-ink" : "border-border-strong bg-card text-heading"
                 }`}
               >
@@ -206,7 +206,7 @@ export default function WeekRadarPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleCourse(chip.id)}
-                    className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-3 text-small font-medium transition-colors duration-150 lg:w-full lg:rounded-[var(--radius)] lg:border-transparent lg:px-2.5 lg:text-left lg:text-body ${
+                    className={`inline-flex min-h-10 pointer-coarse:min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-small font-medium transition-colors duration-150 lg:w-full lg:rounded-[var(--radius)] lg:border-transparent lg:px-2.5 lg:text-left lg:text-body ${
                       active
                         ? "border-accent bg-accent text-accent-ink hover:bg-accent-hover"
                         : "border-border bg-card text-muted hover:border-border-strong hover:text-heading lg:bg-transparent lg:hover:bg-wash/[0.05]"
@@ -258,7 +258,7 @@ export default function WeekRadarPage() {
                 {overdue.length > 0 && (
                   <section
                     aria-labelledby="overdue-heading"
-                    className="flex flex-col gap-4 rounded-[var(--radius-slip)] bg-salmon px-3 pb-4 pt-3 sm:px-4"
+                    className="flex flex-col gap-4 rounded-[var(--radius-lg)] bg-salmon px-3 pb-4 pt-3 sm:px-4"
                   >
                     <h2 id="overdue-heading" className="flex items-baseline gap-2">
                       <span className="font-display text-subhead text-danger">{t.radar.overdue}</span>

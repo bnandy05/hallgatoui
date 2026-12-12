@@ -175,6 +175,7 @@ export const en: Messages = {
     openUntilWeekEnd: (n) => `${n} open ${plural(n, "deadline", "deadlines")} until the end of the week`,
     ofWhich: ", ",
     criticalCount: (n) => `${n} critical`,
+    completedThisWeek: (done, total) => `${done} of ${total} due this week completed`,
     openThisWeek: (n) => `${n} open ${plural(n, "deadline", "deadlines")} this week.`,
     next: "Next",
     noOpenDay: "No open deadlines",

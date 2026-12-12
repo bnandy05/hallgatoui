@@ -1,6 +1,6 @@
 "use client";
 import { useId, useState, type FormEvent } from "react";
-import { Plus } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { attendanceSummary, type AttendanceGroup } from "@/lib/attendance";
 import { useAttendance } from "@/lib/useAttendance";
 import { useStore } from "@/lib/store";
@@ -9,6 +9,7 @@ import { instanceSnapshot, shortDayLabel, type Instance } from "@/lib/rules/inst
 import { budapestDate, budapestInstant, budapestTime } from "@/lib/ical/budapest";
 import { newId } from "@/lib/id";
 import type { Course } from "@/lib/types";
+import { AbsenceCount } from "./AttendanceOverview";
 import { AttendanceChoices } from "./AttendanceChoices";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -59,14 +60,12 @@ function GroupHistory({ group, course, now }: { group: AttendanceGroup; course: 
   }
   return <div className="min-w-0 py-5 first:pt-0 last:pb-0">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div className="min-w-0">
+      <div className="min-w-0 flex-auto">
         <h3 className="text-lead font-semibold text-heading [overflow-wrap:anywhere]">{group.target.label}</h3>
-        <p className={`mt-1 text-lead font-bold tabular-nums ${summary.tone === "danger" ? "text-danger" : summary.tone === "warning" ? "text-warning" : "text-heading"}`}>{t.absences(summary.absences, summary.limit)}</p>
-        {summary.remaining !== undefined && <p className={`text-small ${summary.tone === "danger" ? "text-danger" : summary.tone === "warning" ? "text-warning" : "text-muted"}`}>{t.remaining(summary.remaining)}</p>}
-        {summary.unrecorded > 0 && <p className="mt-1 text-small text-muted">{t.missing(summary.unrecorded)}</p>}
+        <div className="mt-2"><AbsenceCount summary={summary} /></div>
       </div>
       {group.limitFromRules ? <a href="#course-requirements" className="text-small text-muted underline underline-offset-2 hover:text-heading">{t.fromRules}</a> :
-        <Button variant="secondary" size="sm" onClick={() => { setLimit(String(summary.limit ?? 3)); setEditLimit(!editLimit); }}>{summary.limit === undefined ? t.setLimit : t.editLimit}</Button>}
+        <Button variant="secondary" size="sm" aria-expanded={editLimit} onClick={() => { setLimit(String(summary.limit ?? 3)); setEditLimit(!editLimit); }}>{summary.limit === undefined ? t.setLimit : t.editLimit}</Button>}
     </div>
     {editLimit && <form className="mt-4 flex flex-col gap-3 rounded-[var(--radius)] bg-inset p-4" onSubmit={(event) => { event.preventDefault(); const n = Number(limit); if (limit.trim() && Number.isInteger(n) && n >= 0 && n <= 200) saveLimit(n); }}>
       <label htmlFor={`${id}-limit`} className="text-small font-semibold text-heading">{t.limitLabel}</label>
@@ -78,10 +77,14 @@ function GroupHistory({ group, course, now }: { group: AttendanceGroup; course: 
         {summary.limit !== undefined && <Button size="sm" variant="ghost" type="button" onClick={() => saveLimit()}>{t.noLimit}</Button>}
       </div>
     </form>}
-    <details className="mt-4" open={instances.some((i) => !i.result || i.result.state === "pending") || adding || undefined}>
-      <summary className="cursor-pointer py-2 text-body font-semibold text-heading">{t.history}</summary>
+    <details className="group/history mt-4 border-t border-border/70 pt-1" open={instances.some((i) => !i.result || i.result.state === "pending") || adding || undefined}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-[var(--radius)] px-2 text-body font-semibold text-heading hover:bg-inset [&::-webkit-details-marker]:hidden">
+        <ChevronRight aria-hidden="true" className="size-4 motion-safe:transition-transform group-open/history:rotate-90" />
+        {t.history}
+        <span className="ml-auto text-small tabular-nums text-muted">{instances.length}</span>
+      </summary>
       {shown.length === 0 ? <p className="py-3 text-small text-muted">{t.noHistory}</p> : <ol className="divide-y divide-border/70">
-        {shown.map((instance) => <li key={instance.key} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        {shown.map((instance) => <li key={instance.key} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <div className="min-w-0 text-small">
             <p className="font-semibold tabular-nums text-heading">{instance.at ? `${shortDayLabel(new Date(instance.at), locale)}${instance.session ? ` · ${budapestTime(new Date(instance.at))}` : ""}` : instance.result?.label ?? instance.key}</p>
             {(!instance.result || instance.result.state === "pending") && <p className="text-muted">{t.unrecorded}</p>}
@@ -108,7 +111,7 @@ export function AttendanceSection({ course, now }: { course: Course; now: Date }
   const updateCourse = useStore((s) => s.updateCourse);
   return <section aria-labelledby="course-attendance" className="flex scroll-mt-24 flex-col gap-5">
     <SectionHeading id="course-attendance" title={t.title} sub={t.subtitle} />
-    <div className="sheet-paper min-w-0 px-4 py-5 sm:px-5">
+    <div className="sheet-paper min-w-0 px-4 py-5 sm:p-6">
       <div className="divide-y divide-border/70">{groups.map((group) => <GroupHistory key={group.target.id} group={group} course={course} now={now} />)}</div>
       <div className="mt-4 border-t border-border/70 pt-2"><Switch checked={course.attendanceReminders !== false} onChange={(attendanceReminders) => updateCourse(course.id, { attendanceReminders })} label={t.courseReminders} description={t.courseRemindersHint} /></div>
     </div>

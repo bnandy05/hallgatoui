@@ -56,7 +56,7 @@ function NextNotice({ deadline, now, onOpen }: { deadline: Deadline; now: Date; 
       <button
         type="button"
         onClick={onOpen}
-        className="slip group flex w-full shrink-0 flex-col gap-1 bg-card px-4 pb-3.5 pt-4 text-left lg:w-[24rem]"
+        className="slip group flex w-full shrink-0 flex-col gap-1.5 bg-card px-5 pb-4 pt-5 text-left lg:w-[24rem]"
       >
         <span
           aria-hidden="true"
@@ -69,7 +69,7 @@ function NextNotice({ deadline, now, onOpen }: { deadline: Deadline; now: Date; 
             {formatRelative(due, now, locale)}
           </span>
         </span>
-        <span className="line-clamp-2 text-lead font-semibold leading-snug text-heading [overflow-wrap:anywhere] group-hover:underline">
+        <span className="line-clamp-2 font-display text-subhead text-heading [overflow-wrap:anywhere] group-hover:underline">
           {deadline.title.replace(/(\d+\.) /g, "$1\u00a0")}
         </span>
         <span className="max-w-full truncate text-small text-muted">
@@ -121,11 +121,13 @@ export default function WeekHome() {
         .sort((a, b) => new Date(a.due).getTime() - new Date(b.due).getTime())[0],
     [deadlines, now]
   );
-  const shownWeekCount = deadlines.filter((d) => {
-    const due = new Date(d.due).getTime();
-    return !d.done && due >= weekStart.getTime() && due < addDays(weekStart, 7).getTime();
-  }).length;
   const nextWeekStart = addDays(weekStart, 7);
+  const scheduled = deadlines.filter((d) => {
+    const due = new Date(d.due).getTime();
+    return due >= weekStart.getTime() && due < nextWeekStart.getTime();
+  });
+  const completed = scheduled.filter((d) => d.done).length;
+  const shownWeekCount = scheduled.length - completed;
   const nextWeekCount = deadlines.filter((d) => {
     const due = new Date(d.due).getTime();
     return !d.done && due >= nextWeekStart.getTime() && due < addDays(nextWeekStart, 7).getTime();
@@ -164,8 +166,24 @@ export default function WeekHome() {
   return (
     <div className="flex flex-col gap-12 sm:gap-14">
       <section className="flex flex-col gap-5" aria-labelledby="week-heading">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <SectionHeading as="h1" id="week-heading" title={<span className="state-swap inline-block" key={range}>{range}</span>} sub={subWithWork} />
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div className="min-w-0">
+            <SectionHeading as="h1" id="week-heading" title={<span className="state-swap inline-block" key={range}>{range}</span>} sub={subWithWork} />
+            {hydrated && scheduled.length > 0 && (
+              <div className="mt-3 flex items-center gap-3 text-small font-medium tabular-nums text-muted">
+                <span className="flex h-1.5 w-28 gap-0.5 sm:w-40" aria-hidden="true">
+                  {scheduled.length <= 16 ? Array.from({ length: scheduled.length }, (_, i) => (
+                    <span key={i} className={`flex-1 rounded-full transition-colors ${i < completed ? "bg-success" : "bg-border-strong/50"}`} />
+                  )) : (
+                    <span className="w-full overflow-hidden rounded-full bg-border-strong/50">
+                      <span className="block h-full bg-success" style={{ width: `${100 * completed / scheduled.length}%` }} />
+                    </span>
+                  )}
+                </span>
+                {t.home.completedThisWeek(completed, scheduled.length)}
+              </div>
+            )}
+          </div>
           {hydrated && isCurrent && next && (
             <NextNotice deadline={next} now={now} onOpen={() => setNextDetail({ id: next.id, open: true })} />
           )}
@@ -180,7 +198,7 @@ export default function WeekHome() {
         )}
 
         {!firstCalendar && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-strong/50 pt-4">
             <WeekNav weekStart={weekStart} currentWeekStart={currentWeekStart} onChange={setWeekStart} />
             <div className="flex flex-wrap gap-2">
               {hydrated && (deadlines.length > 0 || openOnly) && (

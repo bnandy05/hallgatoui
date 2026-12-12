@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [dataReady, bare, demo, pulledThisSession]);
 
   return (
-    <div className="isolate flex min-h-full flex-1 flex-col">
+    <div data-workspace={bare ? undefined : ""} className="isolate flex min-h-full flex-1 flex-col">
       <PinboardField />
       <KeyboardInset />
       {hydrated && <ThemeSync />}

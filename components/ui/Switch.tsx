@@ -12,13 +12,13 @@ export interface SwitchProps {
 export function Switch({ checked, onChange, label, description, disabled = false }: SwitchProps) {
   const id = useId();
   return (
-    <div className="flex items-start justify-between gap-4 py-3">
-      <label htmlFor={id} className="min-w-0 cursor-pointer">
+    <label htmlFor={id} className={`-mx-2 flex min-h-11 items-center justify-between gap-4 rounded-[var(--radius)] px-2 py-3 ${disabled ? "cursor-not-allowed" : "cursor-pointer hover:bg-wash/[0.04]"}`}>
+      <span className="min-w-0">
         <span className="block text-body font-medium text-heading">{label}</span>
         {description && <span className="mt-0.5 block text-small text-muted">{description}</span>}
-      </label>
-      <SwitchTrack id={id} checked={checked} onChange={onChange} disabled={disabled} className="mt-0.5" />
-    </div>
+      </span>
+      <SwitchTrack id={id} checked={checked} onChange={onChange} disabled={disabled} />
+    </label>
   );
 }
 

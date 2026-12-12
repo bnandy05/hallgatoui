@@ -66,7 +66,7 @@ function LaunchTile({ link }: { link: CourseLink }) {
       target="_blank"
       rel="noopener noreferrer"
       title={link.url}
-      className="lift-sm flex min-w-0 items-center gap-3 rounded-[var(--radius)] border border-border bg-card px-2.5 py-2 hover:border-border-strong hover:shadow-[var(--shadow-paper)] focus-visible:outline-2 focus-visible:outline-accent"
+      className="course-action flex min-h-12 min-w-0 items-center gap-3 px-2.5 py-2 focus-visible:outline-2 focus-visible:outline-accent"
     >
       <PlatformIcon platform={platform} size="md" />
       <span className="min-w-0">
@@ -225,10 +225,10 @@ export function CourseWeekDetail({ id }: { id: string }) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-10">
         {/* The course's index card, pinned beside its board. */}
         <aside data-tour="course-card" className="lg:sticky lg:top-[88px] lg:self-start">
-          <div className="slip flex flex-col gap-5 bg-card px-5 pb-5 pt-6">
+          <div className="course-card flex flex-col gap-5 px-5 pb-5 pt-6" style={{ "--course": course.color } as CSSProperties}>
             <span
               aria-hidden="true"
-              className="pin -top-[5px] left-5 !h-[13px] !w-[13px]"
+              className="pin -top-[5px] right-5 !h-[13px] !w-[13px]"
               style={{ "--pin-color": course.color } as CSSProperties}
             />
             <div>

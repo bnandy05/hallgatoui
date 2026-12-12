@@ -176,6 +176,7 @@ export const hu = {
     openUntilWeekEnd: (n: number) => `${n} nyitott határidő a hét végéig`,
     ofWhich: ", ebből ",
     criticalCount: (n: number) => `${n} kritikus`,
+    completedThisWeek: (done: number, total: number) => `A heti határidőkből ${done}/${total} kész`,
     openThisWeek: (n: number) => `${n} nyitott határidő ezen a héten.`,
     next: "Következő",
     noOpenDay: "Nincs nyitott határidő",

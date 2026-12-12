@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { DialogActions } from "@/components/ui/Dialog";
 import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 import { Label } from "@/components/ui/Label";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { COURSE_COLORS } from "@/lib/colors";
@@ -92,29 +93,33 @@ export function CourseForm({ initial, defaultColor, onSubmit, onCancel }: Course
 
       <div>
         <Label htmlFor="course-kind">{t.requirementSystem.courseKind}</Label>
-        <select id="course-kind" className="w-full rounded-[var(--radius)] border border-border bg-card px-3 py-2 text-body text-heading" value={kind} onChange={(e) => setKind(e.target.value as CourseKind | "")}>
+        <Select id="course-kind" value={kind} onChange={(e) => setKind(e.target.value as CourseKind | "")}>
           <option value="">{t.requirementSystem.unspecified}</option>
           <option value="Ea">{t.requirementSystem.lecture}</option>
           <option value="Gy">{t.requirementSystem.practice}</option>
           <option value="Lab">{t.requirementSystem.lab}</option>
-        </select>
+        </Select>
         <p className="mt-1 text-small text-muted">{t.requirementSystem.codeHint}</p>
       </div>
 
       <div>
         <Label>{t.courseForm.color}</Label>
-        <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t.courseForm.color} className="flex flex-wrap gap-1">
           {COURSE_COLORS.map((swatch) => (
             <button
               key={swatch}
               type="button"
               aria-label={t.courseForm.pickColor(swatch)}
               onClick={() => setColor(swatch)}
-              className={`h-7 w-7 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                color === swatch ? "ring-2 ring-offset-2 ring-foreground" : ""
-              }`}
-              style={{ backgroundColor: swatch }}
-            />
+              aria-pressed={color === swatch}
+              className="grid size-9 place-items-center rounded-full hover:bg-inset pointer-coarse:size-11"
+            >
+              <span
+                aria-hidden="true"
+                className={`size-6 rounded-full ${color === swatch ? "outline-2 outline-offset-2 outline-heading" : ""}`}
+                style={{ backgroundColor: swatch }}
+              />
+            </button>
           ))}
         </div>
       </div>

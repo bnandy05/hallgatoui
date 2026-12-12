@@ -24,7 +24,7 @@ export function Pill({ active = false, onClick, children, className = "", title,
         onClick={onClick}
         {...(expanded === undefined ? { "aria-pressed": active } : { "aria-expanded": expanded, "aria-controls": controls })}
         title={title}
-        className={`${base} cursor-pointer transition-colors duration-150 ${
+        className={`${base} cursor-pointer pointer-coarse:min-h-11 transition-colors duration-150 ${
           active ? "hover:bg-accent-hover" : "hover:border-border-strong hover:text-heading"
         }`}
       >

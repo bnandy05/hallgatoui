@@ -35,7 +35,7 @@ export function buttonClasses({
   size = "md",
   className = "",
 }: ButtonClassesOptions = {}): string {
-  return `inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius)] font-medium transition-[background-color,border-color,box-shadow,transform] duration-150 ease-[var(--ease-out)] disabled:pointer-events-none disabled:border-border disabled:bg-inset disabled:text-muted-dim disabled:shadow-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  return `action-button inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius)] font-medium transition-[background-color,border-color,box-shadow,transform] duration-150 ease-[var(--ease-out)] disabled:pointer-events-none disabled:border-border disabled:bg-inset disabled:text-muted-dim disabled:shadow-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 }
 
 export function Button({

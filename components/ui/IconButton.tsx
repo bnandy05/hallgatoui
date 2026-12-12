@@ -11,7 +11,7 @@ export function IconButton({ tone = "default", className = "", type = "button", 
   return (
     <button
       type={type}
-      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius)] text-muted hover:bg-wash/[0.05] focus-visible:outline-2 focus-visible:outline-accent pointer-coarse:h-11 pointer-coarse:w-11 ${
+      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-[var(--radius)] text-muted transition-colors hover:bg-wash/[0.08] active:bg-wash/[0.12] focus-visible:outline-2 focus-visible:outline-accent pointer-coarse:h-11 pointer-coarse:w-11 ${
         tone === "danger" ? "hover:text-danger" : "hover:text-heading"
       } ${className}`}
       {...props}

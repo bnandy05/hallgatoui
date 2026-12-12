@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./motion.css";
+@import "./workspace.css";
 
 @theme inline {
   --color-background: var(--bg);
@@ -163,7 +164,7 @@ a {
     opacity 0.3s var(--ease-out),
     background-color 0.2s var(--ease-out);
 }
-.slip:hover {
+button.slip:hover, a.slip:hover {
   box-shadow: var(--shadow-lift);
 }
 .slip[data-done="true"] {
@@ -450,20 +451,17 @@ dialog.sheet[open] > :first-child > .pin {
 .course-card::before {
   content: "";
   position: absolute;
-  top: -7px;
-  left: 16px;
-  width: 28%;
-  height: 9px;
+  top: -8px;
+  left: 18px;
+  width: 30%;
+  height: 8px;
   background: var(--course);
   border-radius: 6px 6px 0 0;
-  transform: skewX(-12deg);
+  transform: skewX(-16deg);
+  pointer-events: none;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .course-card:has(a:hover),
-  .course-card:focus-within {
-    transform: translateY(-2px);
-  }
   .sample-board:hover > .slip:first-child {
     transform: perspective(650px) translate(-4px, -4px) rotateY(8deg) rotate(-2deg);
   }

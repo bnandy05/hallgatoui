@@ -95,16 +95,22 @@ export function WeekBoard({
         key={day.date.toISOString()}
         aria-label={`${format(day.date, t.formats.weekdayMonthDay, { locale: dl })}${today ? t.week.todaySuffix : ""}`}
         aria-current={today ? "date" : undefined}
+        data-empty={empty || undefined}
         className={`relative min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] gap-3 rounded-[var(--radius-lg)] px-3 py-3 xl:pb-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 xl:flex xl:flex-col xl:gap-3 xl:px-2.5 ${
           dense ? "xl:min-h-[8rem]" : "xl:min-h-[15rem]"
         } ${hideNarrow ? "hidden" : "grid"} ${
-          today ? "bg-canary-soft" : holiday ? "bg-sky" : past ? "bg-strip-past/40 xl:bg-transparent" : "bg-strip/55 xl:bg-transparent"
+          today ? "bg-canary-soft" : holiday ? "bg-sky" : past ? "xl:bg-strip-past/40" : ""
         }`}
       >
         {today && (
           <span aria-hidden="true" className="pin -top-[5px] left-[22px] xl:left-1/2 xl:-ml-[5.5px]" />
         )}
         <header className="flex min-w-0 flex-col xl:border-b xl:border-heading/15 xl:px-0.5 xl:pb-3">
+          {empty && !today && (
+            <time className="text-fine text-muted xl:hidden" dateTime={format(day.date, "yyyy-MM-dd")}>
+              {format(day.date, t.formats.monthDay, { locale: dl })}
+            </time>
+          )}
           <div className="flex min-h-9 flex-wrap items-center gap-x-1.5">
             <span className={`font-display text-headline tabular-nums ${today ? "grid size-9 place-items-center rounded-full bg-accent text-accent-ink" : past ? "text-muted" : "text-heading"}`}>
               {format(day.date, "dd")}
@@ -147,7 +153,7 @@ export function WeekBoard({
       role="group"
       aria-label={label}
       data-board-motion={shown.motion}
-      className={`week-board flex flex-col gap-2 xl:grid xl:gap-0 xl:rounded-[var(--radius-lg)] xl:bg-strip/65 ${
+      className={`week-board flex flex-col rounded-[var(--radius-lg)] bg-strip/80 xl:grid ${
         showGutter
           ? "xl:grid-cols-[minmax(0,1.05fr)_repeat(7,minmax(0,1fr))]"
           : "xl:grid-cols-[repeat(7,minmax(0,1fr))]"

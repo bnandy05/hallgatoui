@@ -1,0 +1,142 @@
+/* Form surfaces in the signed-in workspace. Leave the public account forms alone. */
+[data-workspace] :is(button:enabled, select:enabled, summary) {
+  cursor: pointer;
+}
+[data-workspace] :is(button, input, select, textarea):disabled,
+.check-label:has(input:disabled) {
+  cursor: not-allowed;
+}
+[data-workspace] .paper-field {
+  min-height: 42px;
+  max-width: 100%;
+  border-color: color-mix(in srgb, var(--border-strong) 72%, var(--panel));
+  background-color: color-mix(in srgb, var(--bg2) 65%, var(--panel));
+  box-shadow: none;
+  transition: background-color 140ms, border-color 140ms, box-shadow 140ms;
+}
+[data-workspace] .paper-field:enabled:hover {
+  border-color: var(--muted);
+}
+[data-workspace] .paper-field:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  border-color: var(--accent-2);
+  background-color: var(--panel);
+}
+[data-workspace] .paper-field:is([aria-invalid="true"], :user-invalid) {
+  border-color: var(--danger);
+  outline-color: var(--danger);
+}
+[data-workspace] .paper-field:disabled {
+  background: var(--strip);
+  border-color: transparent;
+}
+[data-workspace] textarea.paper-field {
+  min-height: 5rem;
+  resize: vertical;
+}
+[data-workspace] select.paper-field:not([multiple]) {
+  padding-inline-end: 1.75rem;
+  text-overflow: ellipsis;
+}
+[data-workspace] .sheet-paper {
+  border-radius: var(--radius-lg);
+}
+.check-target:has(input:focus-visible),
+.check-target:has(input:enabled:hover),
+.check-label:has(input:enabled):hover {
+  background: color-mix(in srgb, var(--accent-2) 9%, transparent);
+}
+.check-label:has(input:disabled) {
+  color: var(--muted);
+}
+@media (pointer: coarse) {
+  [data-workspace] :is(.paper-field, .action-button, [role="tab"]) {
+    min-height: 44px;
+  }
+}
+
+/* Each row owns its hover area. The folder itself stays still. */
+.course-card {
+  position: relative;
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sheet);
+}
+.course-header {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: color-mix(in srgb, var(--course) 12%, var(--panel));
+}
+.course-action {
+  border-radius: var(--radius);
+  transition: background-color 140ms;
+}
+.course-action:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--course) 10%, var(--panel));
+}
+.course-header .course-action:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--panel) 70%, transparent);
+}
+.course-action:active {
+  background-color: var(--strip);
+}
+.settings-nav {
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background: var(--strip);
+}
+.settings-nav [role="tab"] {
+  min-height: 44px;
+  gap: 12px;
+}
+.settings-nav [aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.settings-nav [aria-selected="true"] > .tabular-nums {
+  color: inherit;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* The detail button covers unused paper. Checkbox and source actions sit above it. */
+.deadline-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-slip);
+}
+.deadline-open:focus-visible {
+  outline: none;
+}
+.deadline-open:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.deadline-slip:has(.deadline-open:hover) {
+  box-shadow: var(--shadow-lift);
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-action, [data-workspace] .paper-field {
+    transition: none;
+  }
+}
+
+/* On phones the week reads as one agenda. Empty dates only need a line. */
+@media (width < 80rem) {
+  .week-board > section:not([aria-current], .bg-salmon, .bg-sky),
+  .week-board > div > section {
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .week-board section[data-empty]:not([aria-current]) {
+    align-items: center;
+    padding-block: 8px;
+  }
+  .week-board section[data-empty]:not([aria-current]) header > div {
+    display: none;
+  }
+  .week-board section[data-empty]:not([aria-current]) header > span {
+    margin: 0;
+    font-size: var(--text-lead);
+  }
+}

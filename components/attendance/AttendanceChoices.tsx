@@ -20,21 +20,22 @@ export function AttendanceChoices({ result, onChange, label, compact = false, al
     showToast({ message: patch ? t.saved : t.cleared, actionLabel: t.undo, onAction: () => onChange(previous) });
   }
   return (
-    <div ref={root} role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
+    <div ref={root} role="group" aria-label={label} className="flex min-w-0 flex-wrap items-center gap-1.5">
       {(["present", "unexcused"] as const).map((value) => {
         const active = status === value;
         const Icon = value === "present" ? Check : X;
-        return <button key={value} type="button" aria-pressed={active}
+        const name = value === "present" ? t.present : t.absent;
+        return <button key={value} title={compact ? name : undefined} aria-label={compact ? name : undefined} type="button" aria-pressed={active}
           onClick={() => save({ state: "recorded", value: { kind: "attendance", status: value } })}
-          className={`inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius)] border px-2.5 text-small font-semibold transition-colors pointer-coarse:min-h-11 ${active ? "border-accent bg-accent text-accent-ink" : "border-border-strong bg-card text-heading hover:border-accent"}`}>
-          {!compact && <Icon aria-hidden="true" className="h-3.5 w-3.5" />}
-          {value === "present" ? t.present : t.absent}
+          className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border ${compact ? "size-9 pointer-coarse:size-11" : "px-2.5"} text-small font-semibold transition-colors pointer-coarse:min-h-11 ${active ? "border-accent bg-accent text-accent-ink" : "border-border bg-card text-heading hover:border-accent hover:bg-inset"}`}>
+          <Icon aria-hidden="true" className="size-4" />
+          {!compact && name}
         </button>;
       })}
       {undo && <button type="button" className="link-text min-h-8 text-small" onClick={() => { onChange(undo.previous); setUndo(null); }}>{t.undo}</button>}
       {compact && (status === "cancelled" || status === "excused") && <span className="text-fine text-muted">{status === "cancelled" ? t.cancelled : t.excused}</span>}
-      {!compact && <details className="basis-full text-small">
-        <summary className="w-fit cursor-pointer py-1 text-muted hover:text-heading">{status === "excused" ? t.excused : status === "cancelled" ? t.cancelled : t.more}</summary>
+      {!compact && <details className="basis-full text-small sm:basis-auto sm:max-w-full">
+        <summary className="w-fit cursor-pointer rounded-[var(--radius)] px-2 py-2 text-muted hover:bg-inset hover:text-heading">{status === "excused" ? t.excused : status === "cancelled" ? t.cancelled : t.more}</summary>
         <div className="flex flex-wrap gap-2 py-2">
           <button type="button" aria-pressed={status === "excused"} className="link-text min-h-8" onClick={() => save({ state: "recorded", value: { kind: "attendance", status: "excused" } })}>{t.excused}</button>
           {allowCancel && <button type="button" aria-pressed={status === "cancelled"} className="link-text min-h-8" onClick={() => save({ state: "na" })}>{t.cancelled}</button>}

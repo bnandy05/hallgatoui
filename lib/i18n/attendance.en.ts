@@ -6,6 +6,8 @@ export const attendanceEn: Messages["attendance"] = {
   unrecorded: "Unrecorded", more: "More options", clear: "Clear record",
   saved: "Attendance saved", cleared: "Record cleared", undo: "Undo",
   absences: (n, limit) => limit === undefined ? `${n} ${n === 1 ? "absence" : "absences"}` : `${n} / ${limit} absences`,
+  allowance: (n) => n < 0 ? `${-n} over limit` : n === 0 ? "None left" : `${n} left`,
+  pendingCount: (n) => `${n} unrecorded`,
   remaining: (n) => n < 0 ? `${-n} over the absence limit` : n === 0 ? "No absences remaining" : `${n} ${n === 1 ? "absence" : "absences"} remaining`,
   missing: (n) => `${n} ${n === 1 ? "class" : "classes"} still unrecorded`,
   setLimit: "Set absence limit", editLimit: "Edit limit", limitLabel: "Allowed absences",
