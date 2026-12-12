@@ -143,7 +143,8 @@ export function RemindersMenu() {
             {reminders.badge > 0 && (
               <span
                 aria-hidden="true"
-                className={`absolute -right-0.5 -top-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-fine font-bold tabular-nums text-accent-ink ${
+                key={reminders.badge}
+                className={`count-pop absolute -right-0.5 -top-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-fine font-bold tabular-nums text-accent-ink ${
                   urgent ? "bg-danger" : "bg-pin"
                 }`}
               >

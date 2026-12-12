@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./motion.css";
 
 @theme inline {
   --color-background: var(--bg);
@@ -464,9 +465,9 @@ dialog.sheet[open] > :first-child > .pin {
     transform: translateY(-2px);
   }
   .sample-board:hover > .slip:first-child {
-    transform: translate(-4px, -4px) rotate(-2deg);
+    transform: perspective(650px) translate(-4px, -4px) rotateY(8deg) rotate(-2deg);
   }
   .sample-board:hover > .slip:nth-child(2) {
-    transform: translate(4px, 3px) rotate(2deg);
+    transform: perspective(650px) translate(4px, 3px) rotateY(-8deg) rotate(2deg);
   }
 }

@@ -92,7 +92,8 @@ function CourseCard({ course, now }: { course: Course; now: Date }) {
         <span
           title={t.courseCard.openDeadlines}
           aria-label={t.courseCard.openDeadlinesAria(open)}
-          className={`mt-0.5 min-w-[1.6rem] shrink-0 rounded-full px-1.5 py-0.5 text-center text-fine font-semibold tabular-nums ${
+          key={open}
+          className={`count-pop mt-0.5 min-w-[1.6rem] shrink-0 rounded-full px-1.5 py-0.5 text-center text-fine font-semibold tabular-nums ${
             open > 0 ? "bg-canary text-heading" : "text-muted-dim"
           }`}
         >

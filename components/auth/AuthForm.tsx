@@ -113,7 +113,7 @@ export function AuthForm() {
   if (view === "elkuldve" && sent) {
     return (
       <Card className="flex flex-col gap-4">
-        <MailCheck className="h-6 w-6 text-heading" aria-hidden="true" />
+        <MailCheck className="count-pop size-7 text-success" aria-hidden="true" />
         <SectionHeading title={t.auth.checkInbox} />
         <p className="text-lead text-muted">
           {t.auth.sentText(sent.email, sent.long ? t.auth.validity48h : t.auth.validity30m)}
@@ -144,7 +144,7 @@ export function AuthForm() {
 
   return (
     <Card as="form" onSubmit={submit} className="flex flex-col gap-5" noValidate={false}>
-      <SectionHeading as="h1" title={titles[current]} sub={subs[current]} />
+      <SectionHeading key={current} className="state-swap" as="h1" title={titles[current]} sub={subs[current]} />
 
       {showPassword ? (
         <Segment view={current} onChange={go} />
@@ -195,7 +195,9 @@ export function AuthForm() {
             <button type="button" aria-label={revealed ? t.auth.hidePassword : t.auth.showPassword}
               className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-[var(--radius)] text-muted hover:text-heading"
               onClick={() => setRevealed(!revealed)}>
-              {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              <span key={String(revealed)} className="state-swap">
+                {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </span>
             </button>
           </div>
           {current === "regisztracio" && (
@@ -207,7 +209,7 @@ export function AuthForm() {
       )}
 
       {error && (
-        <div role="alert" className="flex flex-col items-start gap-2">
+        <div role="alert" className="form-error flex flex-col items-start gap-2">
           <p className="text-body font-semibold text-danger">{error}</p>
           {unconfirmed && (
             <Button type="button" variant="secondary" size="sm" onClick={resend} disabled={busy}>
@@ -219,7 +221,7 @@ export function AuthForm() {
 
       <Button type="submit" disabled={busy} className="min-h-11 w-full">
         {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        {submitLabel}
+        <span key={current} className="state-swap">{submitLabel}</span>
       </Button>
 
       {current === "regisztracio" && (

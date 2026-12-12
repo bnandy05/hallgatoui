@@ -33,9 +33,12 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function HomeSkeleton() {
   return (
-    <div className="grid gap-2 xl:grid-cols-7">
+    <div aria-hidden="true" className="board-skeleton grid gap-2 xl:grid-cols-7">
       {Array.from({ length: 7 }, (_, i) => (
-        <div key={i} className="h-16 rounded-[var(--radius-slip)] bg-strip/80 xl:h-60" />
+        <div key={i} className="flex h-20 items-center gap-3 rounded-[var(--radius-lg)] bg-strip/80 p-3 xl:h-60 xl:flex-col xl:items-start" style={{ animationDelay: `${i * 65}ms` }}>
+          <div className="h-7 w-16 rounded-[var(--radius)] bg-border/60" />
+          <div className="h-14 w-full max-w-56 rounded-[var(--radius-slip)] bg-card/70" />
+        </div>
       ))}
     </div>
   );
@@ -162,7 +165,7 @@ export default function WeekHome() {
     <div className="flex flex-col gap-12 sm:gap-14">
       <section className="flex flex-col gap-5" aria-labelledby="week-heading">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <SectionHeading as="h1" id="week-heading" title={range} sub={subWithWork} />
+          <SectionHeading as="h1" id="week-heading" title={<span className="state-swap inline-block" key={range}>{range}</span>} sub={subWithWork} />
           {hydrated && isCurrent && next && (
             <NextNotice deadline={next} now={now} onOpen={() => setNextDetail({ id: next.id, open: true })} />
           )}
@@ -227,7 +230,7 @@ export default function WeekHome() {
               <button
                 type="button"
                 onClick={() => setWeekStart(nextWeekStart)}
-                className="inline-flex items-center gap-1.5 py-2 font-semibold text-heading hover:underline"
+                className="next-week-link inline-flex items-center gap-1.5 py-2 font-semibold text-heading hover:underline"
               >
                 {t.home.nextWeek(nextWeekCount)}
                 <ArrowRight className="h-4 w-4" />

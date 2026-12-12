@@ -69,6 +69,7 @@ export const en: Messages = {
     assessments: "Upcoming assessments",
   },
   palette: {
+    clear: "Clear search",
     search: "Search",
     placeholder: "Search courses, links, deadlines or materials",
     noResults: "No results.",

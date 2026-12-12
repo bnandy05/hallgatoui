@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
+import { weekSummary } from "@/lib/radar";
 import { useStore } from "@/lib/store";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { showToast } from "@/components/ui/Toast";
@@ -26,7 +27,12 @@ export function useDeadlineUndo() {
         .getState()
         .deadlines.filter((d) => before.get(d.id) && before.get(d.id)!.done !== d.done)
         .map((d) => before.get(d.id)!);
+      const now = new Date();
+      const clearedWeek = !target.done && weekSummary([target], now).total === 1 &&
+        weekSummary(useStore.getState().deadlines, now).total === 0;
       showToast({
+        success: !target.done,
+        celebrate: clearedWeek,
         message: target.done ? t.toast.reopened(target.title) : t.toast.done(target.title),
         actionLabel: t.toast.undo,
         onAction: () => restoreDeadlines(snapshot),
